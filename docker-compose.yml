@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - SENTRY_DSN=https://ef1948af5b9e9e63f4ef04b68b0df6c5@o4510979112239104.ingest.us.sentry.io/4510984975220737
+        - NEXT_PUBLIC_SENTRY_DSN=https://ef1948af5b9e9e63f4ef04b68b0df6c5@o4510979112239104.ingest.us.sentry.io/4510984975220737
+        - NEXT_PUBLIC_GA_ID=G-VM3EFZDZ7Y
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - SENTRY_DSN=https://ef1948af5b9e9e63f4ef04b68b0df6c5@o4510979112239104.ingest.us.sentry.io/4510984975220737
+      - NEXT_PUBLIC_SENTRY_DSN=https://ef1948af5b9e9e63f4ef04b68b0df6c5@o4510979112239104.ingest.us.sentry.io/4510984975220737
+      - NEXT_PUBLIC_GA_ID=G-VM3EFZDZ7Y
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - SENTRY_DSN=https://9e79e93257c11c2985bdbc436791b351@o4510979112239104.ingest.us.sentry.io/4510979404857344
+      - SENTRY_AUTH_TOKEN=${SENTRY_AUTH_TOKEN}
